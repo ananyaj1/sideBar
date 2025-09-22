@@ -1,0 +1,118 @@
+:root {
+    font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+    line-height: 1.5;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+}
+.layoutFrame {
+    display: flex;
+}
+.layoutFrame__main {
+    flex: 1;
+    background-color: #edf1f5
+}
+.sideBar {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    border: 1px solid #d4dde9;
+    border-radius: 0.2rem;
+    width: var(--sidebar-width, 200px);
+    gap: var(--sidebar-gap, 8px);
+}
+/* SideBar mobile */
+@media (min-width: 768px) {
+    .sideBar {
+        --sidebar-width: 240px;
+        --sidebar-gap: 12px;
+    }
+}
+@media (min-width: 1024px) {
+    .sideBar {
+        --sidebar-width: 280px;
+        --sidebar-gap: 16px;
+    }
+}
+.sideBar--closed {
+    --sidebar-width: 60px;
+}
+.sideBar__header {
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 1px solid #d4dde9;
+    padding: 10px 0px;
+}
+.sideBar__header__name {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+@media (min-width: 480px) {
+    .sideBar__header {
+        padding: 10px;
+    }
+}
+/* SideBar tablet  */
+@media (min-width: 768px) {
+    .sideBar__header {
+        padding: 15px;
+    }
+}
+/* SideBar desktop */
+@media (min-width: 1024px) {
+    .sideBar__header {
+        padding: 20px;
+    }
+}
+
+.sideBar__content {
+    padding: 0.8rem;
+}
+
+.sideBar__section__title {
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    margin: 0.2rem;
+}
+
+.sideBar__option__container{
+    margin-bottom: 0.3rem;
+}
+
+.sideBar__option:hover {
+    background-color: #edf1f5;
+    border-radius: 0.2rem;
+}
+
+.sideBar__option--selected {
+    background-color: #edf1f5;
+    border-radius: 0.2rem;
+}
+
+.sideBar__option__button {
+    background: none;
+    border: none;
+    margin: none;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem;
+}
+
+.sideBar__option__button:hover {
+    cursor: pointer;
+}
+
+.sideBar__header__toggle {
+    background: none;
+    border: none;
+    margin: none;
+    cursor: pointer;
+}
